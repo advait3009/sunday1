@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalyani Diagnostic Centre & Skin Clinic | Dr. Ajay Singh Raghuwanshi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --steel: #1e3a5f;
+    --sky: #4a9eca;
+    --ice: #e8f4f9;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light: #f7f9fc;
+    --accent: #c8a96e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--navy); background: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.97); backdrop-filter: blur(10px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(74,158,202,0.2);
+  }
+  .logo { display: flex; flex-direction: column; }
+  .logo-main { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--white); letter-spacing: 2px; font-weight: 500; }
+  .logo-sub { font-size: 0.6rem; color: var(--sky); letter-spacing: 3px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--sky); }
+  .nav-cta {
+    background: var(--sky); color: var(--white); border: none;
+    padding: 0.5rem 1.4rem; font-size: 0.75rem; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* HERO CAROUSEL */
+  .hero { position: relative; height: 100vh; overflow: hidden; }
+  .carousel-track { display: flex; height: 100%; transition: transform 0.9s cubic-bezier(0.77,0,0.175,1); }
+  .slide {
+    min-width: 100%; height: 100%; position: relative; flex-shrink: 0;
+    display: flex; align-items: center;
+  }
+  .slide-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .slide-1 .slide-bg { background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 40%, #4a9eca22 100%); }
+  .slide-2 .slide-bg { background: linear-gradient(135deg, #0d2235 0%, #1a3a2a 40%, #2a5a4a22 100%); }
+  .slide-3 .slide-bg { background: linear-gradient(135deg, #1a0d2e 0%, #2d1a3f 40%, #6a4a9e22 100%); }
+  .slide-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,22,40,0.95) 45%, transparent 100%);
+  }
+  .slide-content {
+    position: relative; z-index: 2;
+    padding: 0 8%; max-width: 680px;
+    animation: fadeInLeft 1s ease both;
+  }
+  .slide-tag { font-size: 0.7rem; letter-spacing: 4px; color: var(--sky); text-transform: uppercase; margin-bottom: 1rem; }
+  .slide-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    color: var(--white); font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .slide-title span { color: var(--sky); font-style: italic; }
+  .slide-desc { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2.5rem; max-width: 480px; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary {
+    background: var(--sky); color: var(--white); padding: 0.85rem 2.2rem;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline {
+    background: transparent; color: var(--white); padding: 0.85rem 2.2rem;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+
+  /* Carousel Controls */
+  .carousel-controls {
+    position: absolute; bottom: 2.5rem; left: 8%; z-index: 10;
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .dot {
+    width: 28px; height: 3px; background: rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .dot.active { background: var(--sky); width: 60px; }
+  .carousel-arrows {
+    position: absolute; bottom: 2.5rem; right: 8%; z-index: 10;
+    display: flex; gap: 0.5rem;
+  }
+  .arrow-btn {
+    width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.3);
+    background: transparent; color: white; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .arrow-btn:hover { border-color: var(--sky); color: var(--sky); }
+
+  /* INFO BAR */
+  .info-bar {
+    background: var(--navy); display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(74,158,202,0.15);
+  }
+  .info-item {
+    padding: 1.8rem 2rem; border-right: 1px solid rgba(74,158,202,0.1);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .info-icon { font-size: 1.5rem; }
+  .info-label { font-size: 0.65rem; color: var(--sky); letter-spacing: 2px; text-transform: uppercase; }
+  .info-val { font-size: 0.9rem; color: var(--white); margin-top: 0.2rem; }
+
+  /* SECTION BASE */
+  section { padding: 6rem 8%; }
+  .section-tag { font-size: 0.65rem; letter-spacing: 4px; color: var(--sky); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 400; line-height: 1.2;
+    margin-bottom: 1.5rem; color: var(--navy);
+  }
+  .section-title em { font-style: italic; color: var(--steel); }
+
+  /* ABOUT */
+  .about { background: var(--light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    position: relative; background: var(--steel);
+    height: 480px; overflow: hidden;
+  }
+  .about-visual::before {
+    content: ''; position: absolute;
+    top: -20px; left: -20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--sky); z-index: 0;
+  }
+  .doctor-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, var(--steel) 0%, var(--navy) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .doctor-avatar { font-size: 6rem; margin-bottom: 1rem; }
+  .doctor-name-plate {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    background: rgba(10,22,40,0.9); padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--sky);
+  }
+  .doctor-name-plate h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: white; }
+  .doctor-name-plate p { font-size: 0.72rem; color: var(--sky); letter-spacing: 2px; text-transform: uppercase; margin-top: 0.3rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0; }
+  .stat { border-left: 2px solid var(--sky); padding: 0.8rem 1.2rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; color: var(--navy); line-height: 1; }
+  .stat-lbl { font-size: 0.7rem; color: var(--gray); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 0.3rem; }
+  .about-text p { color: var(--gray); line-height: 1.9; font-size: 0.95rem; margin-bottom: 1rem; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; background: #e2e8f0; }
+  .service-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    transition: all 0.4s; position: relative; overflow: hidden; cursor: pointer;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px; background: var(--sky); transition: width 0.4s;
+  }
+  .service-card:hover::after { width: 100%; }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .svc-title, .service-card:hover .svc-desc { color: white; }
+  .service-card:hover .svc-num { color: var(--sky); }
+  .svc-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--ice); font-weight: 600; line-height: 1; margin-bottom: 1rem; }
+  .svc-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .svc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); margin-bottom: 0.8rem; transition: color 0.3s; }
+  .svc-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.7; transition: color 0.3s; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--navy); }
+  .testimonials .section-title { color: var(--white); }
+  .testimonials .section-tag { color: var(--accent); }
+  .test-carousel { position: relative; overflow: hidden; margin-top: 3rem; }
+  .test-track { display: flex; transition: transform 0.7s ease; }
+  .test-card {
+    min-width: 100%; padding: 3rem;
+    border: 1px solid rgba(74,158,202,0.15);
+    background: rgba(30,58,95,0.4);
+  }
+  .test-stars { color: var(--accent); font-size: 1rem; letter-spacing: 3px; margin-bottom: 1.5rem; }
+  .test-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem); color: white; line-height: 1.6;
+    font-style: italic; margin-bottom: 2rem;
+  }
+  .test-author { display: flex; align-items: center; gap: 1rem; }
+  .test-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--sky); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .test-name { font-size: 0.9rem; color: white; font-weight: 500; }
+  .test-loc { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .test-nav { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+  .t-dot { width: 24px; height: 3px; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
+  .t-dot.active { background: var(--sky); width: 48px; }
+
+  /* APPOINTMENT */
+  .appointment { background: var(--light); }
+  .appt-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .appt-form { background: white; padding: 3rem; box-shadow: 0 2px 30px rgba(0,0,0,0.06); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid #e2e8f0; font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif; color: var(--navy);
+    background: var(--light); transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--sky);
+  }
+  .appt-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 2rem; }
+  .info-blocks { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-block { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .ib-icon { font-size: 1.4rem; margin-top: 0.2rem; }
+  .ib-title { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); }
+  .ib-val { font-size: 0.95rem; color: var(--navy); margin-top: 0.3rem; line-height: 1.6; }
+  .fee-badge {
+    display: inline-block; background: var(--sky); color: white;
+    padding: 0.5rem 1.2rem; font-size: 0.8rem; letter-spacing: 1px;
+    margin-top: 1.5rem; text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 3rem 8%;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(74,158,202,0.15);
+  }
+  .footer-brand .logo-main { font-size: 1rem; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.75rem; text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--sky); }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.72rem; }
+
+  @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+  @media (max-width: 768px) {
+    .about-grid, .appt-grid, .form-row { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .info-bar { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-main">KALYANI DIAGNOSTIC</span>
+    <span class="logo-sub">Skin Clinic & Diagnostics · Bhopal</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Patients</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="carousel-track" id="heroTrack">
+    <div class="slide slide-1">
+      <div class="slide-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Advanced Dermatology · Bhopal</div>
+        <h1 class="slide-title">Precision Skin<br>Care & <span>Diagnostics</span></h1>
+        <p class="slide-desc">Where clinical excellence meets compassionate care. Dr. Ajay Singh Raghuwanshi brings 14 years of specialized expertise in dermatology and diagnostics.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#appointment">Book Consultation</a>
+          <a class="btn-outline" href="#services">Our Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Diagnostic Excellence</div>
+        <h1 class="slide-title">Comprehensive<br><span>Diagnostic</span> Testing</h1>
+        <p class="slide-desc">State-of-the-art diagnostic facilities providing accurate, reliable results for informed medical decisions and effective treatment planning.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#services">View Services</a>
+          <a class="btn-outline" href="#about">Meet the Doctor</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Skin Health & Wellness</div>
+        <h1 class="slide-title">Restore Your<br>Skin's <span>Natural</span> Glow</h1>
+        <p class="slide-desc">From acne to complex dermatological conditions — personalized treatment protocols designed for lasting results and radiant skin health.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#appointment">Schedule Visit</a>
+          <a class="btn-outline" href="#testimonials">Patient Stories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+    <div class="dot" onclick="goToSlide(2)"></div>
+  </div>
+  <div class="carousel-arrows">
+    <button class="arrow-btn" onclick="prevSlide()">&#8592;</button>
+    <button class="arrow-btn" onclick="nextSlide()">&#8594;</button>
+  </div>
+</div>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div>
+      <div class="info-label">Location</div>
+      <div class="info-val">1100 Qtrs, Arera Colony, Bhopal</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">⏰</div>
+    <div>
+      <div class="info-label">Timing</div>
+      <div class="info-val">Mon–Sat: 9AM – 7PM</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">💳</div>
+    <div>
+      <div class="info-label">Consultation Fee</div>
+      <div class="info-val">₹600 per visit</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🏥</div>
+    <div>
+      <div class="info-label">Experience</div>
+      <div class="info-val">14+ Years of Expertise</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="doctor-placeholder">
+        <div class="doctor-avatar">👨‍⚕️</div>
+        <div class="doctor-name-plate">
+          <h3>Dr. Ajay Singh Raghuwanshi</h3>
+          <p>MBBS · MD Dermatology</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About the Specialist</div>
+      <h2 class="section-title">Dedicated to Your <em>Skin's Health</em></h2>
+      <p>Dr. Ajay Singh Raghuwanshi is a highly experienced dermatologist with over 14 years of clinical practice in Bhopal. As the founder of Kalyani Diagnostic Centre & Skin Clinic, he has helped thousands of patients achieve healthier skin.</p>
+      <p>Specializing in medical and cosmetic dermatology, Dr. Raghuwanshi combines cutting-edge diagnostic techniques with personalized treatment protocols tailored to each patient's unique needs.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">14+</div>
+          <div class="stat-lbl">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5K+</div>
+          <div class="stat-lbl">Patients Treated</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">₹600</div>
+          <div class="stat-lbl">Consultation Fee</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">98%</div>
+          <div class="stat-lbl">Patient Satisfaction</div>
+        </div>
+      </div>
+      <a class="btn-primary" href="#appointment">Book an Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title">Our <em>Specialised</em> Services</h2>
+  <p style="color:var(--gray);max-width:520px;font-size:0.9rem;line-height:1.8;">Comprehensive dermatological care and diagnostic services under one roof, tailored to address your every skin health concern.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🔬</div>
+      <div class="svc-title">Advanced Diagnostics</div>
+      <div class="svc-desc">Full-spectrum diagnostic testing including blood panels, biopsies and skin analysis for accurate diagnosis and treatment planning.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">✨</div>
+      <div class="svc-title">Acne & Scar Treatment</div>
+      <div class="svc-desc">Evidence-based protocols for all grades of acne and effective scar revision using the latest laser and chemical peel technologies.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">🌿</div>
+      <div class="svc-title">Eczema & Psoriasis</div>
+      <div class="svc-desc">Long-term management strategies for chronic inflammatory skin conditions with a focus on quality of life improvement.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">💊</div>
+      <div class="svc-title">Fungal & Infection Care</div>
+      <div class="svc-desc">Rapid diagnosis and targeted treatment for fungal infections, viral skin conditions, and bacterial dermatoses.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">💆</div>
+      <div class="svc-title">Cosmetic Dermatology</div>
+      <div class="svc-desc">Anti-aging treatments, pigmentation correction, and skin brightening therapies for a confident, youthful appearance.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">🦠</div>
+      <div class="svc-title">Allergy & Patch Testing</div>
+      <div class="svc-desc">Comprehensive allergy evaluations and patch testing to identify triggers and craft personalized avoidance strategies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Patient Stories</div>
+  <h2 class="section-title">Voices of Our <em style="color:var(--sky)">Patients</em></h2>
+  <div class="test-carousel">
+    <div class="test-track" id="testTrack">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"Dr. Raghuwanshi's diagnosis was spot on. My chronic skin condition improved dramatically within weeks of starting the prescribed treatment. Highly recommended."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div>
+            <div class="test-name">Priya Sharma</div>
+            <div class="test-loc">Arera Colony, Bhopal</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"The diagnostic centre is well-equipped and the staff is courteous. Dr. Ajay explains everything clearly and his treatment for my psoriasis has been life-changing."</p>
+        <div class="test-author">
+          <div class="test-avatar">👨</div>
+          <div>
+            <div class="test-name">Ramesh Kumar</div>
+            <div class="test-loc">MP Nagar, Bhopal</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"I had been struggling with severe acne for years. After consulting Dr. Raghuwanshi, I saw visible improvement in just 3 months. The clinic is clean, professional, and the doctor is genuinely caring."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div>
+            <div class="test-name">Ananya Verma</div>
+            <div class="test-loc">Shahpura, Bhopal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="test-nav">
+      <div class="t-dot active" onclick="goToTest(0)"></div>
+      <div class="t-dot" onclick="goToTest(1)"></div>
+      <div class="t-dot" onclick="goToTest(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="section-tag">Book a Visit</div>
+  <h2 class="section-title">Schedule Your <em>Consultation</em></h2>
+  <div class="appt-grid">
+    <div class="appt-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Ramesh">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option>Select a service</option>
+          <option>Skin Consultation</option>
+          <option>Acne Treatment</option>
+          <option>Diagnostic Tests</option>
+          <option>Cosmetic Dermatology</option>
+          <option>Allergy Testing</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select>
+            <option>Morning (9–12)</option>
+            <option>Afternoon (12–4)</option>
+            <option>Evening (4–7)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message / Symptoms</label>
+        <textarea rows="3" placeholder="Briefly describe your concern..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;text-align:center;" onclick="alert('Appointment request submitted! We will confirm shortly.')">Confirm Appointment</button>
+    </div>
+    <div class="appt-info">
+      <h3>Visit Us at Kalyani Diagnostic Centre</h3>
+      <div class="info-blocks">
+        <div class="info-block">
+          <div class="ib-icon">📍</div>
+          <div>
+            <div class="ib-title">Address</div>
+            <div class="ib-val">1100 Qtrs, Arera Colony<br>Bhopal, Madhya Pradesh</div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="ib-icon">⏰</div>
+          <div>
+            <div class="ib-title">Clinic Hours</div>
+            <div class="ib-val">Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: Closed</div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="ib-icon">👨‍⚕️</div>
+          <div>
+            <div class="ib-title">Specialist</div>
+            <div class="ib-val">Dr. Ajay Singh Raghuwanshi<br>MD Dermatology</div>
+          </div>
+        </div>
+      </div>
+      <div class="fee-badge">Consultation: ₹600</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">
+      <span class="logo-main">KALYANI DIAGNOSTIC</span>
+      <span class="logo-sub" style="color:rgba(255,255,255,0.4)">Centre & Skin Clinic · Bhopal</span>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#appointment">Appointment</a>
+  </div>
+  <div class="footer-copy">© 2025 Kalyani Diagnostic Centre</div>
+</footer>
+
+<script>
+  let cur = 0, tCur = 0;
+  const slides = 3;
+  const track = document.getElementById('heroTrack');
+  const dots = document.querySelectorAll('.dot');
+
+  function goToSlide(n) {
+    cur = n;
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }
+  function nextSlide() { goToSlide((cur + 1) % slides); }
+  function prevSlide() { goToSlide((cur - 1 + slides) % slides); }
+  setInterval(nextSlide, 5000);
+
+  const tTrack = document.getElementById('testTrack');
+  const tDots = document.querySelectorAll('.t-dot');
+  function goToTest(n) {
+    tCur = n;
+    tTrack.style.transform = `translateX(-${tCur * 100}%)`;
+    tDots.forEach((d, i) => d.classList.toggle('active', i === tCur));
+  }
+  setInterval(() => goToTest((tCur + 1) % 3), 4500);
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1', e.target.style.transform = 'translateY(0)'; });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .stat, .info-block').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
